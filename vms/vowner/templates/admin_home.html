@@ -1,0 +1,342 @@
+{% extends 'vowner/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #0d6efd;
+        --secondary: #6c757d;
+        --success: #198754;
+        --info: #0dcaf0;
+        --warning: #ffc107;
+        --danger: #dc3545;
+        --light: #f8f9fa;
+        --dark: #212529;
+        --card-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        --card-hover-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .dashboard-container {
+        max-width: 1400px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .dashboard-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dark);
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+    }
+
+    .dashboard-title i {
+        color: var(--primary);
+        font-size: 1.5rem;
+    }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .card {
+        background: white;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--card-shadow);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--primary);
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--card-hover-shadow);
+    }
+
+    .card-icon {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1.5rem;
+        font-size: 2rem;
+        color: white;
+        background: linear-gradient(135deg, var(--primary) 0%, #0b5ed7 100%);
+        box-shadow: 0 4px 8px rgba(13, 110, 253, 0.2);
+    }
+
+    .card h3 {
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+        color: var(--dark);
+    }
+
+    .card p {
+        color: var(--secondary);
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.5;
+    }
+
+    .card .btn {
+        width: 100%;
+        padding: 0.75rem;
+        border-radius: 8px;
+        font-weight: 500;
+        transition: all 0.3s;
+        border: none;
+        background: var(--primary);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .card .btn:hover {
+        background: #0b5ed7;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(13, 110, 253, 0.3);
+    }
+
+    /* Color variants for different card types */
+    .card-customers .card-icon { background: linear-gradient(135deg, var(--primary) 0%, #0b5ed7 100%); }
+    .card-mechanics .card-icon { background: linear-gradient(135deg, var(--warning) 0%, #e0a800 100%); }
+    .card-approvals .card-icon { background: linear-gradient(135deg, var(--success) 0%, #157347 100%); }
+    .card-feedback .card-icon { background: linear-gradient(135deg, var(--info) 0%, #0aa2c0 100%); }
+    .card-reports .card-icon { background: linear-gradient(135deg, var(--danger) 0%, #bb2d3b 100%); }
+    .card-history .card-icon { background: linear-gradient(135deg, #6c757d 0%, #5c636a 100%); }
+    .card-meetings .card-icon { background: linear-gradient(135deg, #6f42c1 0%, #5a32a3 100%); }
+    .card-attendance .card-icon { background: linear-gradient(135deg, #fd7e14 0%, #e86100 100%); }
+
+    .card-customers::before { background: var(--primary); }
+    .card-mechanics::before { background: var(--warning); }
+    .card-approvals::before { background: var(--success); }
+    .card-feedback::before { background: var(--info); }
+    .card-reports::before { background: var(--danger); }
+    .card-history::before { background: var(--secondary); }
+    .card-meetings::before { background: #6f42c1; }
+    .card-attendance::before { background: #fd7e14; }
+
+    /* Stats cards for potential future use */
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: var(--card-shadow);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        color: white;
+    }
+
+    .stat-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.25rem;
+        color: var(--dark);
+    }
+
+    .stat-content p {
+        color: var(--secondary);
+        margin: 0;
+        font-size: 0.9rem;
+    }
+
+    @media (max-width: 992px) {
+        .cards-grid {
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .dashboard-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .dashboard-title {
+            font-size: 1.5rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .cards-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .card {
+            padding: 1.75rem;
+        }
+    }
+</style>
+<br> <br> <br> <br>
+
+<h1  style="text-align: center;">
+    <i class="fas fa-tachometer-alt"></i>Admin Dashboard
+</h1>
+    <!-- Add any action buttons here if needed -->
+<br> <br> <br> <br>
+<main class="dashboard-container">
+
+    
+    <!-- Quick Stats Row (optional) -->
+        
+        <!-- Customer Approvals Card -->
+        <div class="card card-approvals">
+            <div class="card-icon">
+                <i class="fas fa-user-check"></i>
+            </div>
+            <h3>Customer Management</h3>
+            <p>Review and approve new customer registrations to maintain security and service quality standards.</p>
+            <a href="{% url 'admin_view_customers' %}" class="btn">
+                <i class="fas fa-arrow-right me-2"></i>Approve Customers
+            </a>
+        </div>
+        
+        <!-- Mechanic Approvals Card -->
+        <div class="card card-approvals">
+            <div class="card-icon">
+                <i class="fas fa-user-cog"></i>
+            </div>
+            <h3>Mechanic Approvals</h3>
+            <p>Evaluate and approve new mechanic applications, verifying credentials and qualifications.</p>
+            <a href="{% url 'admin_view_mechanics' %}" class="btn">
+                <i class="fas fa-arrow-right me-2"></i>Approve Mechanics
+            </a>
+        </div>
+         <!-- Assignments Card -->
+        <div class="card">
+            <div class="card-icon">
+                <i class="fas fa-tasks"></i>
+            </div>
+            <h3>Service Assignments</h3>
+            <p>Efficiently assign mechanics to service requests based on skills, location, and availability.</p>
+            <a href="{% url 'admin_service_requests' %}" class="btn">
+                <i class="fas fa-arrow-right me-2"></i>Assign Mechanics
+            </a>
+        </div>
+        
+        
+        <!-- Feedback Card  -->
+        <div class="card card-feedback">
+            <div class="card-icon">
+                <i class="fas fa-comment-alt"></i>
+            </div>
+            <h3>Customer Feedback</h3>
+            <p>Monitor customer satisfaction, read reviews, and respond to feedback to improve service quality.</p>
+            <a href="{% url 'admin_feedback_view' %}" class="btn">
+                <i class="fas fa-arrow-right me-2"></i>View Feedback
+            </a>
+        </div>
+        
+       
+        <!-- Reports Card -->
+        <div class="card card-reports">
+            <div class="card-icon">
+                <i class="fas fa-chart-pie"></i>
+            </div>
+            <h3>Reports & Service update</h3>
+            <p>Generate comprehensive reports on business performance, revenue, and service metrics.</p>
+            <a href="{% url 'admin_serviceupdated' %}" class="btn">
+                <i class="fas fa-arrow-right me-2"></i>View Reports
+            </a>
+        </div>
+        
+        <!-- Service History Card -->
+        <div class="card card-history">
+            <div class="card-icon">
+                <i class="fas fa-history"></i>
+            </div>
+            <h3>Service History</h3>
+            <p>Access complete service records for all vehicles with detailed maintenance history.</p>
+            <a href="{% url 'admin_service_history' %}" class="btn">
+                <i class="fas fa-arrow-right me-2"></i>View History
+            </a>
+        </div>
+        
+        <!-- Scheduled Meetings Card -->
+        <div class="card card-meetings">
+            <div class="card-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+            <h3>Scheduled Meetings</h3>
+            <p>Manage and schedule team meetings, training sessions, and client consultations.</p>
+            <a href="{% url 'assign_meeting' %}" class="btn">
+                <i class="fas fa-arrow-right me-2"></i>View Meetings
+            </a>
+        </div>
+        
+        <!-- Mechanic Attendance Card -->
+        <div class="card card-attendance">
+            <div class="card-icon">
+                <i class="fas fa-clipboard-check"></i>
+            </div>
+            <h3>Mechanic Attendance</h3>
+            <p>Track and manage mechanic attendance records, leaves, and working hours.</p>
+            <a href="{% url 'admin_view_attendances' %}" class="btn">
+                <i class="fas fa-arrow-right me-2"></i>View Attendance
+            </a>
+        </div>
+    </div>
+</main>
+
+<script>
+    // Remove spinner when page is loaded
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            const spinner = document.getElementById('spinner');
+            if(spinner) spinner.style.display = 'none';
+        }, 300);
+    });
+    
+    // Add active class to current page in navigation
+    document.addEventListener('DOMContentLoaded', function() {
+        const currentPath = window.location.pathname;
+        document.querySelectorAll('.nav-link').forEach(link => {
+            if(link.getAttribute('href') === currentPath) {
+                link.classList.add('active');
+            }
+        });
+    });
+</script>
+{% endblock %}

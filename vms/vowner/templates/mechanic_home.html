@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #e0e7ff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --background: #f8fafc;
+            --white: #ffffff;
+            --success: #10b981;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.5;
+        }
+        
+        .dashboard {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 2rem;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .user-info h3 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        
+        .user-info p {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+        
+        .nav-menu {
+            list-style: none;
+        }
+        
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        .nav-link.active {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        .nav-link i {
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Main Content */
+        .main-content {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .date-display {
+            color: var(--text-light);
+            font-size: 0.875rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .stat-card h3 {
+            font-size: 0.875rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-card p {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .task-list {
+            list-style: none;
+        }
+        
+        .task-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .task-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #cbd5e1;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .task-title {
+            font-weight: 500;
+        }
+        
+        .task-completed .task-title {
+            text-decoration: line-through;
+            color: var(--text-light);
+        }
+        
+        .task-due {
+            font-size: 0.875rem;
+            color: var(--text-light);
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3a56d4;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar">JD</div>
+                <div class="user-info">
+                   
+                    <p>Employee</p>
+                </div>
+            </div>
+            
+            <ul class="nav-menu">
+                <!-- <li class="nav-item">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-user"></i>
+                        Profile
+                    </a>
+                </li> -->
+                <li class="nav-item">
+                    <a href="{% url 'mechanic_assigned_services' %}" class="nav-link">
+                        <i class="fas fa-tasks"></i>
+                        Assigned Tasks
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'mechanic_meetings' %}" class="nav-link">
+                        <i class="fas fa-tasks"></i>
+                        Mettings
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="{% url 'mechanic_assigned_services_update' %}" class="nav-link">
+                        <i class="fas fa-check-circle"></i>
+                        Mark Status
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{% url 'mark_attendance' %}" class="nav-link">
+                        <i class="fas fa-calendar-check"></i>
+                        Daily Attendance
+                    </a>
+                </li>
+                <!-- <li class="nav-item">
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-history"></i>
+                        Task History
+                    </a>
+                </li> -->
+                <li class="nav-item">
+                    <a href="{% url 'admin_feedback_view' %}" class="nav-link">
+                        <i class="fas fa-comment-alt"></i>
+                        Feedback
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        
+        <!-- Main Content -->
+        <!-- <main class="main-content">
+            <div class="header">
+                <h1>Dashboard Overview</h1>
+                <div class="date-display">June 26, 2025</div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Pending Tasks</h3>
+                    <p>5</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed Today</h3>
+                    <p>2</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Attendance Streak</h3>
+                    <p>12 days</p>
+                </div>
+            </div>
+            
+            <h2 class="section-title">Today's Tasks</h2>
+            <ul class="task-list">
+                <li class="task-item">
+                    <div class="task-info">
+                        <div class="task-checkbox"></div>
+                        <div>
+                            <div class="task-title">Complete project proposal</div>
+                            <div class="task-due">Due today at 3:00 PM</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Mark Complete</button>
+                </li>
+                <li class="task-item task-completed">
+                    <div class="task-info">
+                        <div class="task-checkbox"><i class="fas fa-check" style="color: var(--success);"></i></div>
+                        <div>
+                            <div class="task-title">Team meeting</div>
+                            <div class="task-due">Completed at 10:30 AM</div>
+                        </div>
+                    </div>
+                </li>
+                <li class="task-item">
+                    <div class="task-info">
+                        <div class="task-checkbox"></div>
+                        <div>
+                            <div class="task-title">Update client documentation</div>
+                            <div class="task-due">Due today at 5:00 PM</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary">Mark Complete</button>
+                </li>
+            </ul>
+        </main> -->
+    </div>
+</body>
+</html>

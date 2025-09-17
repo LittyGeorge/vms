@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Feedbacks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --primary-light: #e6e9ff;
+            --secondary-color: #f72585;
+            --success-color: #4cc9f0;
+            --warning-color: #f8961e;
+            --danger-color: #ef233c;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f5f7ff;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .feedback-count {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .feedback-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+        }
+
+        .feedback-table thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .feedback-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 500;
+            position: sticky;
+            top: 0;
+        }
+
+        .feedback-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #f0f0f0;
+            vertical-align: top;
+        }
+
+        .feedback-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .feedback-table tbody tr:hover {
+            background-color: #f8f9ff;
+        }
+
+        .rating {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .rating-stars {
+            color: var(--warning-color);
+            margin-right: 8px;
+        }
+
+        .comments {
+            max-width: 300px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .comments.expanded {
+            white-space: normal;
+            max-width: none;
+        }
+
+        .expand-btn {
+            color: var(--primary-color);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 5px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .badge-primary {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray-color);
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #d1d5db;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px auto;
+                padding: 0 15px;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .feedback-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>User Feedback</h1>
+            <div class="feedback-count">
+                {{ feedbacks|length }} {{ feedbacks|length|pluralize:"response,responses" }}
+            </div>
+        </div>
+
+        {% if feedbacks %}
+        <table class="feedback-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Request ID</th>
+                    <th>Rating</th>
+                    <th>Comments</th>
+                    <th>Submitted</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for fb in feedbacks %}
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <div style="width: 36px; height: 36px; border-radius: 50%; background-color: #e6e9ff; 
+                                        display: flex; align-items: center; justify-content: center; color: var(--primary-color);">
+                                {{ fb.username.username|first|upper }}
+                            </div>
+                            {{ fb.username.username }}
+                        </div>
+                    </td>
+                    <td>
+                        <span class="badge badge-primary">#{{ fb.service_request.id }}</span>
+                    </td>
+                    <td>
+                        <div class="rating">
+                            <div class="rating-stars">
+                                {% for i in "12345" %}
+                                    {% if forloop.counter <= fb.rating %}
+                                        <i class="fas fa-star"></i>
+                                    {% else %}
+                                        <i class="far fa-star"></i>
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                            ({{ fb.rating }}/5)
+                        </div>
+                    </td>
+                    <td>
+                        <div class="comments" id="comments-{{ forloop.counter }}">
+                            {{ fb.comments|default:"No comments" }}
+                        </div>
+                        {% if fb.comments|length > 50 %}
+                        <button class="expand-btn" onclick="toggleExpand('comments-{{ forloop.counter }}')">
+                            Show more
+                        </button>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {{ fb.submitted_on|date:"M d, Y" }}<br>
+                        <small style="color: var(--gray-color);">{{ fb.submitted_on|time }}</small>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="empty-state">
+            <i class="far fa-comment-dots"></i>
+            <h3>No feedback yet</h3>
+            <p>User feedback will appear here once submitted</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <script>
+        function toggleExpand(id) {
+            const element = document.getElementById(id);
+            const button = element.nextElementSibling;
+            
+            element.classList.toggle('expanded');
+            
+            if (element.classList.contains('expanded')) {
+                button.textContent = 'Show less';
+            } else {
+                button.textContent = 'Show more';
+            }
+        }
+    </script>
+
+
+<br><br><br>
+      <!-- <a href="/a/">← Back to Admin Dashboard</a> -->
+    <a href="{% url 'back' %}">      ← Back to Admin Dashboard   </a>
+
+</body>
+</html>

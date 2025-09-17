@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Management</title>
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --success-color: #4cc9f0;
+            --danger-color: #f72585;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            background-color: #f5f7fa;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1, h2 {
+            color: var(--primary-color);
+        }
+        
+        h1 {
+            margin-bottom: 30px;
+            font-size: 2.2rem;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+        
+        h2 {
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #38b6db;
+            transform: translateY(-2px);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #e5177e;
+            transform: translateY(-2px);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background-color: #ffea00;
+            color: #333;
+        }
+        
+        .status-approved {
+            background-color: #4caf50;
+            color: white;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 20px;
+        }
+        
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-users-cog"></i> Customer Management</h1>
+
+        <!-- Pending Customers -->
+        <div class="card">
+            <h2><i class="fas fa-clock"></i> Pending Customers</h2>
+            {% if pending_customers %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Vehicle</th>
+                        <th>Problem</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for customer in pending_customers %}
+                    <tr>
+                        <td>{{ customer.user.username }}</td>
+                        <td>{{ customer.user.first_name }} {{ customer.user.last_name }}</td>
+                        <td><a href="mailto:{{ customer.user.email }}">{{ customer.user.email }}</a></td>
+                        <td>{{ customer.user.phone }}</td>
+                        <td><strong>{{ customer.vehicle_name }}</strong> - {{ customer.vehicle_model }}</td>
+                        <td>{{ customer.problem_description|truncatechars:50 }}</td>
+                        <td><span class="status-badge status-pending">Pending</span></td>
+                        <td class="action-buttons">
+                            <a href="{% url 'approve_customer' customer.user.id %}" class="btn btn-success" title="Approve">
+                                <i class="fas fa-check"></i> Approve
+                            </a>
+                            <a href="{% url 'delete_customer' customer.user.id %}" class="btn btn-danger" title="Delete" onclick="return confirm('Are you sure you want to delete this customer?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>No Pending Customers</h3>
+                <p>There are currently no customers waiting for approval.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Approved Customers -->
+        <div class="card">
+            <h2><i class="fas fa-check-circle"></i> Approved Customers</h2>
+            {% if approved_customers %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Username</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Vehicle</th>
+                        <th>Problem</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for customer in approved_customers %}
+                    <tr>
+                        <td>{{ customer.user.username }}</td>
+                        <td>{{ customer.user.first_name }} {{ customer.user.last_name }}</td>
+                        <td><a href="mailto:{{ customer.user.email }}">{{ customer.user.email }}</a></td>
+                        <td>{{ customer.user.phone }}</td>
+                        <td><strong>{{ customer.vehicle_name }}</strong> - {{ customer.vehicle_model }}</td>
+                        <td>{{ customer.problem_description|truncatechars:50 }}</td>
+                        <td><span class="status-badge status-approved">Approved</span></td>
+                        <td class="action-buttons">
+                            <a href="{% url 'delete_customer' customer.user.id %}" class="btn btn-danger" title="Delete" onclick="return confirm('Are you sure you want to delete this customer?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="empty-state">
+                <i class="fas fa-inbox"></i>
+                <h3>No Approved Customers</h3>
+                <p>There are currently no approved customers in the system.</p>
+            </div>
+            {% endif %}
+        </div>
+
+          <!-- <a href="/a/">← Back to Admin Dashboard</a> -->
+    <a href="{% url 'back' %}">      ← Back to Admin Dashboard   </a>
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Service Requests</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            border: 1px solid #888;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f3f3f3;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>All Service Requests</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Vehicle Number</th>
+                <th>Description</th>
+                <th>Requested On</th>
+                <th>Completed On</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for req in service_requests %}
+                <tr>
+                    <td>{{ req.id }}</td>
+                    <td>{{ req.username.username }}</td>
+                    <td>{{ req.vehicle_number.vehicle_number }}</td>
+                    <td>{{ req.description }}</td>
+                    <td>{{ req.requested_on }}</td>
+                    <td>{{ req.completed_on|default:"Not completed" }}</td>
+                </tr>
+            {% empty %}
+                <tr><td colspan="6">No service requests found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+  <br><br><br>
+      <!-- <a href="/a/">← Back to Admin Dashboard</a> -->
+    <a href="{% url 'mhome' %}">      ← Back to mechanic Dashboard   </a>
+</body>
+</html>

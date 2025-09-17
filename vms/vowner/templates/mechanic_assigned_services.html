@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Assigned Service Requests</title>
+</head>
+<body>
+    <h2>Service Requests Assigned to You</h2>
+    {% if assigned_services %}
+        <table border="1">
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Vehicle Number</th>
+                <th>Description</th>
+                <th>Date Requested</th>
+            </tr>
+            {% for sr in assigned_services %}
+            <tr>
+                <td>{{ sr.id }}</td>
+                <td>{{ sr.username.username }}</td>
+                <td>{{ sr.vehicle_number.vehicle_number }}</td>
+                <td>{{ sr.description }}</td>
+                <td>{{ sr.requested_on }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No service requests assigned to you.</p>
+    {% endif %}
+
+
+    <br><br><br>
+      <!-- <a href="/a/">← Back to Admin Dashboard</a> -->
+    <a href="{% url 'mhome' %}">      ← Back to mechanic Dashboard   </a>
+</body>
+</html>

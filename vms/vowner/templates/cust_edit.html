@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Registration</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .form-section h2 {
+            color: #3498db;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 8px;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .full-width {
+            grid-column: span 2;
+        }
+        
+        .submit-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>Customer Registration</h1>
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-section">
+                <h2>Personal Information</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="id_first_name">First Name</label>
+                        <input type="text" name="first_name" id="id_first_name" 
+                               value="{{ user_form.first_name.value|default_if_none:'' }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_last_name">Last Name</label>
+                        <input type="text" name="last_name" id="id_last_name" 
+                               value="{{ user_form.last_name.value|default_if_none:'' }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_email">Email</label>
+                        <input type="email" name="email" id="id_email" 
+                               value="{{ user_form.email.value|default_if_none:'' }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_phone">Phone</label>
+                        <input type="tel" name="phone" id="id_phone" 
+                               value="{{ user_form.phone.value|default_if_none:'' }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_username">Username</label>
+                        <input type="text" name="username" id="id_username" 
+                               value="{{ user_form.username.value|default_if_none:'' }}" required>
+                    </div>
+                </div>
+            </div>
+            
+    
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="id_vehicle_name">Vehicle Name</label>
+                        <input type="text" name="vehicle_name" id="id_vehicle_name" 
+                               value="{{ customer_form.vehicle_name.value|default_if_none:'' }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_vehicle_model">Vehicle Model</label>
+                        <input type="text" name="vehicle_model" id="id_vehicle_model" 
+                               value="{{ customer_form.vehicle_model.value|default_if_none:'' }}" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="id_vehicle_number">Vehicle Number</label>
+                        <input type="text" name="vehicle_number" id="id_vehicle_number" 
+                               value="{{ customer_form.vehicle_number.value|default_if_none:'' }}" required>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="id_address">Address</label>
+                        <input type="text" name="address" id="id_address" 
+                               value="{{ customer_form.address.value|default_if_none:'' }}" required>
+                    </div>
+                    
+                    <div class="form-group full-width">
+                        <label for="id_problem_description">Problem Description</label>
+                        <textarea name="problem_description" id="id_problem_description" required>{{ customer_form.problem_description.value|default_if_none:'' }}</textarea>
+                    </div>
+                </div>
+         
+
+
+            
+            <button type="submit" class="submit-btn">Submit</button>
+
+
+
+        </form>
+    </div>
+</body>
+</html>

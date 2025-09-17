@@ -1,0 +1,77 @@
+<h2>Service Requests Assigned to You</h2>
+{% if assigned_services %}
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Vehicle</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Update</th>
+        </tr>
+        {% for sr in assigned_services %}
+        <tr>
+            <form method="POST">
+                {% csrf_token %}
+                <td>{{ sr.id }}</td>
+                <td>{{ sr.username.username }}</td>
+                <td>{{ sr.vehicle_number.vehicle_number }}</td>
+                <td>{{ sr.description }}</td>
+                <td>
+                    <select name="status">
+                        <option value="Pending" {% if sr.status == 'Pending' %}selected{% endif %}>Pending</option>
+                        <option value="Washing" {% if sr.status == 'Washing' %}selected{% endif %}>Washing</option>
+                        <option value="On Process" {% if sr.status == 'On Process' %}selected{% endif %}>On Process</option>
+                        <option value="Completed" {% if sr.status == 'Completed' %}selected{% endif %}>Completed</option>
+                    </select>
+                </td>
+                <td>
+                    <input type="hidden" name="request_id" value="{{ sr.id }}">
+                    <button type="submit">Update</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p>No service requests assigned to you.</p>
+{% endif %}
+
+
+
+{% if updated_services %}
+    <h2>Recently Updated Services</h2>
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Customer</th>
+            <th>Vehicle</th>
+            <th>Description</th>
+            <th>Status</th>
+        </tr>
+        {% for sr in updated_services %}
+        <tr>
+            <td>{{ sr.id }}</td>
+            <td>{{ sr.username.username }}</td>
+            <td>{{ sr.vehicle_number.vehicle_number }}</td>
+            <td>{{ sr.description }}</td>
+            <td>
+                {% if sr.status == 'Completed' %}
+                    <span style="color: green;">Completed</span>
+                {% elif sr.status == 'Washing' %}
+                    <span style="color: blue;">Washing</span>
+                {% elif sr.status == 'On Process' %}
+                    <span style="color: orange;">On Process</span>
+                {% else %}
+                    <span style="color: gray;">Pending</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+
+
+  <br><br><br>
+      <!-- <a href="/a/">← Back to Admin Dashboard</a> -->
+    <a href="{% url 'mhome' %}">      ← Back to mechanic Dashboard   </a>

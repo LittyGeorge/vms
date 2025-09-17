@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Registered Users</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .section {
+            margin-bottom: 60px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        .empty-row {
+            text-align: center;
+            color: #777;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Admin - Registered Users</h1>
+
+    <div class="section">
+        <h2>🧍‍♂️ Registered Customers</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Vehicle</th>
+                    <th>Vehicle Number</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                    <tr>
+                        <td>{{ customer.user.username }}</td>
+                        <td>{{ customer.user.first_name }}</td>
+                        <td>{{ customer.user.last_name }}</td>
+                        <td>{{ customer.user.email }}</td>
+                        <td>{{ customer.user.phone }}</td>
+                        <td>{{ customer.vehicle_name }} - {{ customer.vehicle_model }}</td>
+                        <td>{{ customer.vehicle_number }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5" class="empty-row">No customers found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- <a href="/a/">← Back to Admin Dashboard</a> -->
+    <a href="{% url 'back' %}">← Back to Admin Dashboard</a>
+
+</body>
+</html>

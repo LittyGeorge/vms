@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Meetings</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #6b8cae;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            border-radius: 0 0 var(--border-radius) var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+        
+        h1, h2, h3 {
+            margin: 0;
+            padding: 0;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            text-align: center;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--secondary-color);
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            margin: 25px 0 15px;
+        }
+        
+        .meeting-section {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .meeting-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .meeting-item {
+            background-color: var(--light-color);
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 var(--border-radius) var(--border-radius) 0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .meeting-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .meeting-date {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .meeting-location {
+            color: var(--dark-color);
+            margin: 5px 0;
+        }
+        
+        .meeting-note {
+            font-style: italic;
+            color: #666;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 8px;
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+        
+        .no-meetings {
+            text-align: center;
+            color: #777;
+            font-style: italic;
+            padding: 20px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+        }
+        
+        .error-message {
+            background-color: #f8d7da;
+            color: var(--danger-color);
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            border-left: 4px solid var(--danger-color);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .upcoming-badge {
+            background-color: #d4edda;
+            color: var(--success-color);
+        }
+        
+        .past-badge {
+            background-color: #f8d7da;
+            color: var(--danger-color);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .meeting-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>My Scheduled Meetings</h1>
+        </div>
+    </header>
+    
+    <div class="container">
+        {% if error %}
+            <div class="error-message">
+                {{ error }}
+            </div>
+        {% endif %}
+        
+        <div class="meeting-section">
+            <h2>Upcoming Meetings <span class="status-badge upcoming-badge">Active</span></h2>
+            
+            {% if upcoming_meetings %}
+                <ul class="meeting-list">
+                    {% for meeting in upcoming_meetings %}
+                        <li class="meeting-item">
+                            <div class="meeting-date">{{ meeting.meeting_date }}</div>
+                            <div class="meeting-location">📍 {{ meeting.location }}</div>
+                            <div class="meeting-note">
+                                <strong>Note:</strong> {{ meeting.note|default:"No notes added" }}
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="no-meetings">
+                    No upcoming meetings scheduled. Add a new meeting to get started!
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="meeting-section">
+            <h2>Past Meetings <span class="status-badge past-badge">Completed</span></h2>
+            
+            {% if past_meetings %}
+                <ul class="meeting-list">
+                    {% for meeting in past_meetings %}
+                        <li class="meeting-item">
+                            <div class="meeting-date">{{ meeting.meeting_date }}</div>
+                            <div class="meeting-location">📍 {{ meeting.location }}</div>
+                            <div class="meeting-note">
+                                <strong>Note:</strong> {{ meeting.note|default:"No notes added" }}
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <div class="no-meetings">
+                    No past meetings found. Your upcoming meetings will appear here once completed.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+     <br><br><br>
+      <!-- <a href="/a/">← Back to Admin Dashboard</a> -->
+    <a href="{% url 'mhome' %}">      ← Back to mechanic Dashboard   </a>+
+ 
+    
+</body>
+</html>

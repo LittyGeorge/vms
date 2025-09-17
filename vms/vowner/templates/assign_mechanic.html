@@ -1,0 +1,13 @@
+<form method="post">
+    {% csrf_token %}
+    <label for="assigned_mechanic">Assign Mechanic:</label>
+    <select name="assigned_mechanic" id="assigned_mechanic">
+        <option value="">-- Select Mechanic --</option>
+        {% for mech in mechanics %}
+            <option value="{{ mech.id }}"  {% if req.assigned_mechanic and req.assigned_mechanic.id == mech.id %}selected{% endif %}>
+                {{ mech.name }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit">Assign</button>
+</form>

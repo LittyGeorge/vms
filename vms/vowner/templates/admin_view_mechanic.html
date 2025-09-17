@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mechanic Directory | AutoCare Network</title>
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-light: #edf0fe;
+      --text: #2b2d42;
+      --text-light: #6c757d;
+      --border: #e9ecef;
+      --success: #4cc9f0;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      --transition: all 0.3s ease;
+    }
+    
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0;
+      margin: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      color: var(--primary);
+      font-weight: 700;
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .search-bar input {
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      min-width: 300px;
+      font-size: 0.9375rem;
+    }
+
+    .search-bar button {
+      padding: 0.75rem 1.5rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .search-bar button:hover {
+      background-color: #3a56d4;
+    }
+
+    .mechanics-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .mechanics-table thead {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .mechanics-table th {
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .mechanics-table td {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .mechanics-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .mechanics-table tbody tr:hover {
+      background-color: var(--primary-light);
+    }
+
+    .status {
+      display: inline-block;
+      padding: 0.375rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .status-available {
+      background-color: rgba(76, 201, 240, 0.1);
+      color: #4cc9f0;
+    }
+
+    .status-unavailable {
+      background-color: rgba(239, 35, 60, 0.1);
+      color: #ef233c;
+    }
+
+    .experience-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .action-btn {
+      padding: 0.5rem;
+      border: none;
+      border-radius: 6px;
+      background: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .action-btn:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .action-btn i {
+      font-size: 1.25rem;
+      color: var(--text-light);
+    }
+
+    .action-btn:hover i {
+      color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+      
+      .search-bar {
+        width: 100%;
+      }
+      
+      .search-bar input {
+        min-width: auto;
+        flex-grow: 1;
+      }
+      
+      .mechanics-table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Mechanic Directory</h1>
+      <div class="search-bar">
+        <input type="text" placeholder="Search mechanics...">
+        <button>Search</button>
+      </div>
+    </div>
+
+    <table class="mechanics-table">
+      <thead>
+        <tr>
+          <th>Mechanic</th>
+          <th>Contact</th>
+          <th>Experience</th>
+          <th>Location</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mechanic in mechanics %}
+          <tr>
+            <td>
+              <strong>{{ mechanic.user.username }}</strong><br>
+              <small>{{ mechanic.user.first_name }} {{ mechanic.user.last_name }}</small>
+            </td>
+            <td>
+              {{ mechanic.user.email }}<br>
+              <small>{{ mechanic.user.phone }}</small>
+            </td>
+            <td>
+              <div class="experience-badge">
+                {{ mechanic.experience_years }}
+              </div>
+            </td>
+            <td>{{ mechanic.address|truncatechars:30 }}</td>
+            <td>
+              <span class="status {% if mechanic.is_available %}status-available{% else %}status-unavailable{% endif %}">
+                {{ mechanic.is_available|yesno:"Available,Unavailable" }}
+              </span>
+            </td>
+            <td>
+              <div class="actions">
+                <button class="action-btn" title="View Profile">
+                  <i class="fas fa-eye"></i>
+                </button>
+                <button class="action-btn" title="Send Message">
+                  <i class="fas fa-envelope"></i>
+                </button>
+                <button class="action-btn" title="Book Appointment">
+                  <i class="fas fa-calendar-check"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+    <!-- <a href="/a/">← Back to Admin Dashboard</a> -->
+    <a href="{% url 'back' %}">      ← Back to Admin Dashboard   </a>
+</body>
+</html>

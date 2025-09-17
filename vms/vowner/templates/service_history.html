@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Service History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #34495e;
+        }
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: #2980b9;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .status {
+            font-weight: bold;
+        }
+        .pending {
+            color: orange;
+        }
+        .completed {
+            color: green;
+        }
+        .in-progress {
+            color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Service History</h1>
+
+    {% if service_requests %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Vehicle Name</th>
+                <th>Vehicle Number</th>
+                <th>Description</th>
+                <th>Mechanic</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for sr in service_requests %}
+            <tr>
+                <td>{{ sr.id }}</td>
+                <td>{{ sr.vehicle_number.vehicle_name }}</td>
+                <td>{{ sr.vehicle_number.vehicle_number }}</td>
+                <td>{{ sr.description }}</td>
+                <td>
+                    {% if sr.mechanic_assigned %}
+                        {{ sr.mechanic_assigned.user.username }}
+                    {% else %}
+                        Not Assigned
+                    {% endif %}
+                </td>
+                <td>
+                    {{ sr.status }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p style="text-align:center; color: gray;">You have no service history.</p>
+    {% endif %}
+</body>
+</html>

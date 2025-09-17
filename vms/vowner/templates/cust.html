@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Customer</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f5f7fa;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background-color: #fff;
+            padding: 30px 40px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: #333;
+        }
+
+        form label {
+            display: block;
+            margin-top: 15px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            height: 80px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Create Customer</h2>
+    <form method="POST" >
+        {% csrf_token %}
+        
+        <h3>User Info</h3>
+        <label>Username:
+            <input type="text" name="username" required>
+        </label>
+
+        <label>First Name:
+            <input type="text" name="first_name">
+        </label>
+
+        <label>Last Name:
+            <input type="text" name="last_name">
+        </label>
+
+        <label>Email:
+            <input type="email" name="email">
+        </label>
+
+        <label>Phone:
+            <input type="text" name="phone">
+        </label>
+
+        <label>Password:
+            <input type="password" name="password" required>
+        </label>
+        <label>Address:
+            <textarea name="address"></textarea>
+        </label>
+
+        <label>Vehicle Name:
+            <input type="text" name="vehicle_name">
+        </label>
+
+        <label>Vehicle Model:
+            <input type="text" name="vehicle_model">
+        </label>
+
+        <label>Vehicle Number:
+            <input type="text" name="vehicle_number">
+        </label>
+
+        <label>Problem Description:
+            <textarea name="problem_description"></textarea>
+        </label>
+
+        <button type="submit">Create</button>
+    </form>
+</div>
+
+</body>
+</html>

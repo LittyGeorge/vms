@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | AutoCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #e0e7ff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --background: #f8fafc;
+            --white: #ffffff;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 0;
+        }
+        
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .welcome-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .welcome-header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .welcome-header p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        
+        .welcome-header::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            margin: 1.5rem auto 0;
+            border-radius: 2px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .dashboard-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s ease;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .dashboard-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+        
+        .dashboard-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        
+        .btn:hover {
+            background-color: #3a56d4;
+            transform: translateY(-2px);
+        }
+        
+        .btn i {
+            margin-right: 0.5rem;
+        }
+        
+        /* Specific card colors */
+        .card-profile .card-icon {
+            background-color: #e0f2fe;
+            color: #0ea5e9;
+        }
+        
+        .card-request .card-icon {
+            background-color: #ecfdf5;
+            color: var(--success);
+        }
+        
+        .card-history .card-icon {
+            background-color: #fef3c7;
+            color: var(--warning);
+        }
+        
+        .card-feedback .card-icon {
+            background-color: #fae8ff;
+            color: #d946ef;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .welcome-header h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <div class="welcome-header">
+            <h1>Welcome Back, Customer!</h1>
+            <p>Manage your vehicle services and requests in one place</p>
+        </div>
+        
+        <div class="dashboard-grid">
+            <!-- Profile Card -->
+            <div class="dashboard-card card-profile">
+                <div class="card-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3>My Profile</h3>
+                <p>View and update your personal information, vehicle details, and account settings</p>
+                <a href="{% url 'edit_customer' %}" class="btn">
+                    <i class="fas fa-user-edit"></i> Manage Profile
+                </a>
+            </div>
+            
+            <!-- Service Request Card -->
+            <div class="dashboard-card card-request">
+                <div class="card-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3>Service Requests</h3>
+                <p>Submit new service requests for your vehicle and track ongoing services</p>
+                <a href="{% url 'service_request' %}" class='btn'>
+                    <i class="fas fa-plus-circle"></i> New Request
+                </a>
+            </div>
+            
+            <!-- Service History Card -->
+            <div class="dashboard-card card-history">
+                <div class="card-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3>Service History</h3>
+                <p>View all past and current service records for your vSehicles</p>
+                <a href="{% url 'service_history' %}" class="btn">
+                    <i class="fas fa-list-alt"></i> View History
+                </a>
+            </div>
+            
+            <!-- Feedback Card -->
+            <div class="dashboard-card card-feedback">
+                <div class="card-icon">
+                    <i class="fas fa-comment-alt"></i>
+                </div>
+                <h3>Feedback</h3>
+                <p>Share your experience and rate the services you've received</p>
+                <a href="{% url 'give_feedback' %}" class="btn">
+                    <i class="fas fa-edit"></i> Provide Feedback
+                </a>
+            </div>
+
+            <!-- service update Card -->
+            <div class="dashboard-card card-update">
+            <div class="card-icon">
+                <i class="fas fa-plus-circle"></i>
+            </div>
+            <h3>Service update <span class="updated-symbol"><i class="fas fa-sync-alt"></i></span></h3>
+            <p>The services Update from the mechanic</p>
+            <a href="{% url 'serviceupdated' %}" class="btn">
+                <i class="fas fa-edit"></i> service update
+            </a>
+        </div>
+
+        </div>
+    </div>
+</body>
+</html>

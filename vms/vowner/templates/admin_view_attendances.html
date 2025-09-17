@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mechanic Attendance Records</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        h2 {
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h2>All Mechanic Attendances</h2>
+
+    {% if attendances %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Mechanic</th>
+                    <th>Date</th>
+                    <th>Check-In Time</th>
+                    <th>Note</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for att in attendances %}
+                <tr>
+                    <td>{{ att.mechanic.user.username }}</td>
+                    <td>{{ att.date }}</td>
+                    <td>{{ att.check_in_time }}</td>
+                    <td>{{ att.note|default:"—" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No attendance records found.</p>
+    {% endif %}
+
+
+    <br><br><br>
+      <!-- <a href="/a/">← Back to Admin Dashboard</a> -->
+    <a href="{% url 'back' %}">      ← Back to Admin Dashboard   </a>
+
+</body>
+</html>

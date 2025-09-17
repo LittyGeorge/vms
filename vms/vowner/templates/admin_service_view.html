@@ -1,0 +1,52 @@
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Vehicle Number</th>
+            <th>Description</th>
+            <th>Requested On</th>
+            <th>Completed On</th>
+            <th>Assigned Mechanic</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for req in service_requests %}
+        <tr>
+            <td>{{ req.id }}</td>
+            <td>{{ req.username.username }}</td>
+            <td>{{ req.vehicle_number.vehicle_number }}</td>
+            <td>{{ req.description }}</td>
+            <td>{{ req.requested_on }}</td>
+            <td>{{ req.completed_on|default:"Not completed" }}</td>
+            <td>
+                <form method="post" style="display: flex;">
+                    {% csrf_token %}
+                    <input type="hidden" name="request_id" value="{{ req.id }}">
+                    <select name="mechanic_assigned">
+                        <option value="">-- Select Mechanic --</option>
+                        {% for mech in mechanics %}
+                            <option value="{{ mech.id }}" {% if req.mechanic_assigned == mech %}selected{% endif %}>
+                                {{ mech.user.username }}
+                            </option>
+                        {% endfor %}
+                    </select>
+
+
+                    <button type="submit">Assign</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7">No service requests found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<br><br><br>
+      <!-- <a href="/a/">← Back to Admin Dashboard</a> -->
+    <a href="{% url 'back' %}">      ← Back to Admin Dashboard   </a>
+
+
+
+

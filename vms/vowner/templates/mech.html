@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional Mechanic Registration</title>
+  <style>
+    :root {
+      --primary: #4361ee;
+      --primary-hover: #3f37c9;
+      --secondary: #f8f9fa;
+      --text: #2b2d42;
+      --text-light: #8d99ae;
+      --border: #e9ecef;
+      --success: #4cc9f0;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --header-bg: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      line-height: 1.6;
+      background-image: radial-gradient(circle at 10% 20%, rgba(234, 238, 255, 0.5) 0%, rgba(251, 252, 255, 0.5) 90%);
+    }
+
+    .form-container {
+      background: white;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 1250px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    .form-container:hover {
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .header-container {
+      background: var(--header-bg);
+      padding: 2rem 3rem;
+      border-bottom: 1px solid rgba(67, 97, 238, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header-container::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 8px;
+      height: 100%;
+      background: var(--primary);
+    }
+
+    .form-header {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-header h2 {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      font-size: 2rem;
+      transition: var(--transition);
+      letter-spacing: -0.5px;
+    }
+
+    .form-header:hover h2 {
+      transform: scale(1.02);
+    }
+
+    .form-header p {
+      color: var(--text-light);
+      margin: 0;
+      font-size: 1.05rem;
+      transition: var(--transition);
+      font-weight: 400;
+    }
+
+    .form-header:hover p {
+      color: var(--text);
+    }
+
+    .form-content {
+      padding: 2.5rem 3rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .form-group:hover {
+      transform: translateY(-3px);
+    }
+
+    .form-group.full-width {
+      grid-column: span 2;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: var(--text);
+      transition: var(--transition);
+      position: relative;
+      padding-left: 8px;
+    }
+
+    label::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 5px;
+      height: 14px;
+      width: 3px;
+      background: var(--primary);
+      border-radius: 3px;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .form-group:hover label::before {
+      opacity: 1;
+    }
+
+    .form-group:hover label {
+      color: var(--primary);
+      padding-left: 12px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    textarea,
+    select {
+      width: 90%;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9375rem;
+      transition: var(--transition);
+      background-color: var(--secondary);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    input:hover,
+    textarea:hover {
+      border-color: rgba(67, 97, 238, 0.4);
+      background-color: white;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.15);
+      background-color: white;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      margin: 1.5rem 0;
+      padding: 1rem;
+      border-radius: 10px;
+      transition: var(--transition);
+      background-color: rgba(67, 97, 238, 0.03);
+      border: 1px dashed rgba(67, 97, 238, 0.2);
+    }
+
+    .checkbox-group:hover {
+      background-color: rgba(67, 97, 238, 0.08);
+      border-color: rgba(67, 97, 238, 0.4);
+      transform: translateX(5px);
+    }
+
+    .checkbox-group input {
+      width: auto;
+      margin-right: 0.875rem;
+      accent-color: var(--primary);
+      transform: scale(1.3);
+      transition: var(--transition);
+    }
+
+    .checkbox-group:hover input {
+      transform: scale(1.4);
+    }
+
+    .checkbox-group label {
+      margin-bottom: 0;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 1.15rem;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-top: 1rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 6px rgba(67, 97, 238, 0.15);
+    }
+
+    .submit-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(67, 97, 238, 0.3);
+    }
+
+    .required-field::after {
+      content: " *";
+      color: #ef233c;
+      font-weight: 700;
+    }
+
+    @media (max-width: 800px) {
+      .form-container {
+        margin: 1.5rem;
+        max-width: calc(100% - 3rem);
+      }
+      
+      .form-content {
+        padding: 2rem;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .header-container {
+        padding: 1.75rem 2rem;
+      }
+      
+      .form-content {
+        padding: 1.75rem;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-group.full-width {
+        grid-column: span 1;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="form-container">
+    <div class="header-container">
+      <div class="form-header">
+        <h2>Professional Mechanic Registration</h2>
+        <p>Join our elite network of automotive service professionals</p>
+      </div>
+    </div>
+
+    <div class="form-content">
+      <form method="post" action="/register_mechanic/">
+        {% csrf_token %}
+
+        <div class="form-grid">
+          <!-- Personal Information -->
+          <div class="form-group">
+            <label for="first_name" class="required-field">First Name</label>
+            <input type="text" id="first_name" name="first_name" placeholder="John" required>
+          </div>
+
+          <div class="form-group">
+            <label for="last_name" class="required-field">Last Name</label>
+            <input type="text" id="last_name" name="last_name" placeholder="Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label for="username" class="required-field">Username</label>
+            <input type="text" id="username" name="username" placeholder="johndoe123" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="required-field">Email</label>
+            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone" class="required-field">Phone</label>
+            <input type="text" id="phone" name="phone" placeholder="+1 (123) 456-7890" required>
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="required-field">Password</label>
+            <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+          </div>
+
+          <!-- Professional Information -->
+          <div class="form-group">
+            <label for="experience_years" class="required-field">Experience (Years)</label>
+            <input type="number" id="experience_years" name="experience_years" placeholder="5" min="0" required>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="address" class="required-field">Workshop Address</label>
+            <textarea id="address" name="address" placeholder="Enter your full workshop address" required></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <div class="checkbox-group">
+              <input type="checkbox" id="is_available" name="is_available" checked>
+              <label for="is_available">I'm currently available for new projects</label>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <button type="submit" class="submit-btn">Complete Registration</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+</body>
+</html>

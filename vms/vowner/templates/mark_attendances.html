@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mechanic Attendance</title>
+</head>
+<body>
+    <h2>Mark Your Attendance</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Mark Attendance</button>
+    </form>
+</body>
+</html>

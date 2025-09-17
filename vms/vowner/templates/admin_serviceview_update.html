@@ -1,0 +1,174 @@
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Mechanic Updates</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 90%;
+            margin: 20px auto;
+        }
+        th, td {
+            border: 1px solid #555;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #444;
+            color: white;
+        }
+        h2 {
+            text-align: center;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+{% if updated_services %}
+    {% for sr in updated_services %}
+    <tr>
+        <td>{{ sr.id }}</td>
+        <td>{{ sr.username.username }}</td>
+        <td>{{ sr.vehicle_number.vehicle_number }}</td>
+        <td>{{ sr.description }}</td>
+        <td>{{ sr.mechanic_assigned.user.username }}</td>
+        <td>{{ sr.status }}</td>
+    </tr>
+    {% endfor %}
+
+  
+{% endif %}
+ -->
+
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Mechanic Updates</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 20px 0;
+            overflow: hidden;
+            border-radius: 6px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.05);
+        }
+        th, td {
+            border: 1px solid #e0e0e0;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 0.5px;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #f1f7fd;
+            transition: background-color 0.2s ease;
+        }
+        .status-pending {
+            color: #e67e22;
+            font-weight: 500;
+        }
+        .status-completed {
+            color: #27ae60;
+            font-weight: 500;
+        }
+        .status-in-progress {
+            color: #2980b9;
+            font-weight: 500;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .card-header {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Service Request Updates</h1>
+        
+        {% if updated_services %}
+            <div class="card">
+                <div class="card-header">Recent Service Requests</div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Customer</th>
+                            <th>Vehicle Name</th>
+                            <th>Vehicle No.</th>
+                            <th>Description</th>
+                            <th>Mechanic</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sr in updated_services %}
+                        <tr>
+                            <td>{{ sr.id }}</td>
+                            <td>{{ sr.username.username }}</td>
+                            <td>{{ sr.vehicle_number.vehicle_number }}</td>
+                            <td>{{ sr.vehicle_number.vehicle_name }}</td>
+                            <td>{{ sr.description }}</td>
+                            <td>{{ sr.mechanic_assigned.user.username }}</td>
+                            <td>{{ sr.status }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <p>No service requests have been updated recently.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Service Status</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f5;
+            padding: 30px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        table {
+            width: 90%;
+            margin: auto;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background-color: #3498db;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .status-pending {
+            color: #e67e22;
+            font-weight: bold;
+        }
+        .status-in-progress {
+            color: #2980b9;
+            font-weight: bold;
+        }
+        .status-completed {
+            color: #27ae60;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Service Updation</h1>
+
+    {% if service_requests %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Vehicle Name</th>
+                    <th>Vehicle No.</th>
+                    <th>Description</th>
+                    <th>Mechanic</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sr in service_requests %}
+                <tr>
+                    <td>{{ sr.id }}</td>
+                    <td>{{ sr.vehicle_number.vehicle_name }}</td>
+                    <td>{{ sr.vehicle_number.vehicle_number }}</td>
+                    <td>{{ sr.description }}</td>
+                    <td>{{ sr.mechanic_assigned.user.username }}</td>
+                    <td>{{ sr.status }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p style="text-align:center; color:#888; margin-top:30px;">No service requests found.</p>
+    {% endif %}
+</body>
+</html>
